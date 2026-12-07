@@ -15,6 +15,9 @@ branches_to_keep = {
         # Mandatory unsmeared JEC stages/gen candidates are appended by the
         # nominal-storage processor. These are INPUTS, not up/down branches.
     ],
+    "FatJet": ["pt", "eta", "phi", "mass", "msoftdrop", "rawFactor", "area", "hadronFlavour", "genJetAK8Idx", "subJetIdx1", "subJetIdx2", "globalParT3_QCD", "globalParT3_Xbb", "tau1", "tau2", "tau3", "tau4", "n2b1", "n3b1", "pt_jesUp", "pt_jesDown", "mass_jesUp", "mass_jesDown",],
+    "GenJetAK8": ["pt", "eta", "phi", "mass", "hadronFlavour", "partonFlavour", "nBHadrons", "nCHadrons",],
+    "SubJet": ["pt", "eta", "phi", "mass", "rawFactor", "area", "hadronFlavour", "nBHadrons", "nCHadrons", "subGenJetAK8Idx",],
     "PuppiMET": ["pt", "phi"],
     "Pileup": ["nTrueInt"],
 }

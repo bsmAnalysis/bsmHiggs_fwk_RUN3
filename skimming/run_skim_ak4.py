@@ -19,7 +19,7 @@ import uproot
 from coffea.nanoevents import NanoEventsFactory, NanoAODSchema
 from uproot.writing.identify import to_TH1x, to_TAxis
 
-from skim_processor_ak4_upart import NanoAODSkimmerAK4
+from skim_processor_ak4 import NanoAODSkimmerAK4
 from skim_config import branches_to_keep, trigger_groups, met_filter_flags
 
 warnings.filterwarnings("ignore", message="Missing cross-reference index")
@@ -191,6 +191,15 @@ def main():
             )
             events = factory.events()
             print(f"[INFO] Loaded {len(events)} events")
+            if hasattr(events, "FatJet"):
+                print("[DEBUG] FatJet fields:")
+                print(ak.fields(events.FatJet))
+            if hasattr(events, "SubJet"):
+                print("[DEBUG] SubJet fields:")
+                print(ak.fields(events.SubJet))
+            if hasattr(events, "GenJetAK8"):
+                print("[DEBUG] GenJetAK8 fields:")
+                print(ak.fields(events.GenJetAK8))
             break
         except Exception as exc:
             print(f"[WARNING] Attempt {attempt} failed: {exc}")
@@ -230,6 +239,17 @@ def main():
     n_out = write_output(args.output, result)
     print(f"[INFO] Wrote ROOT file: {args.output}; accepted events: {n_out}")
     print(f"[INFO] Counters: {result.get('MetaCounters', {})}")
+    file_size_bytes = os.path.getsize(args.output)
+    print(f"[SIZE] Output file size: {file_size_bytes} bytes")
+    print(f"[SIZE] Output file size: {file_size_bytes / 1024:.2f} KiB")
+    if n_out > 0:
+        size_per_event = file_size_bytes / n_out
+        print(f"[SIZE] Final events: {n_out}")
+        print(f"[SIZE] Size per event: {size_per_event:.2f} bytes/event")
+        print(f"[SIZE] Size per event: {size_per_event / 1024:.2f} KiB/event")
+    else:
+        print("[SIZE] Final events: 0")
+        print("[SIZE] Size per event: undefined")
 
 
 if __name__ == "__main__":
